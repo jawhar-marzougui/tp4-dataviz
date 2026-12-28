@@ -6,6 +6,12 @@
 
 Visualisation D3.js (v7) du réseau relationnel entre les 107 personnages de Game of Thrones.
 
+**🔗 Démo en ligne : [jawhar-marzougui.github.io/tp4-dataviz](https://jawhar-marzougui.github.io/tp4-dataviz/)**
+
+## Aperçu
+
+![Aperçu de la matrice d'adjacence](img/screenshot.png)
+
 ## Fonctionnalités
 - Matrice d'adjacence **symétrique** (`createAdjacencyMatrix(nodes, links, undefined, true)`).
 - Positionnement des cellules et des étiquettes via `d3.scaleBand()`. Les étiquettes des colonnes sont tournées de -90°.

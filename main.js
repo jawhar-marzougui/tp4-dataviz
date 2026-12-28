@@ -92,10 +92,12 @@ d3.json("data/got_social_graph.json").then((graph) => {
   }
 
   // Surlignage de la ligne et de la colonne survolées
+  // (taille réelle de la grille : avec round(true), elle n'occupe pas forcément les 800 px)
+  const gridSize = echellexy.step() * (nodes.length - 1) + echellexy.bandwidth();
   const highlight = matrixGroup.append("g").attr("pointer-events", "none");
   const hRow = highlight
     .append("rect")
-    .attr("width", matrixSize)
+    .attr("width", gridSize)
     .attr("height", echellexy.bandwidth())
     .attr("fill", "none")
     .attr("stroke", "#e6550d")
@@ -104,7 +106,7 @@ d3.json("data/got_social_graph.json").then((graph) => {
   const hCol = highlight
     .append("rect")
     .attr("width", echellexy.bandwidth())
-    .attr("height", matrixSize)
+    .attr("height", gridSize)
     .attr("fill", "none")
     .attr("stroke", "#e6550d")
     .attr("stroke-width", 1)
