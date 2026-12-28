@@ -60,6 +60,8 @@ body {
 .hero h1 { margin: 6px 0 6px; font-size: 2rem; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); }
 .hero p { margin: 0; max-width: 620px; color: #e3e6ea; }
 
+#visu-tp4 { display: flex; justify-content: center; }
+
 .controls {
   display: flex;
   flex-wrap: wrap;
@@ -73,8 +75,8 @@ body {
 .legend-item { display: flex; align-items: center; gap: 4px; }
 .legend-swatch { width: 12px; height: 12px; border-radius: 2px; }
 
-.label text { font-size: 7px; fill: #333; cursor: default; }
-.label text.active { font-weight: bold; fill: #000; }
+.label text { font-size: 8px; fill: #333; cursor: default; }
+.label text.active { font-weight: bold; font-size: 10px; fill: #e6550d; }
 .cell.dim { opacity: 0.15 !important; }
 
 .tooltip {

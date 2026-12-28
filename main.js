@@ -6,20 +6,22 @@ const margin = { top: 0, right: 30, bottom: 20, left: 10 },
   height = 960;
 
 // Espace réservé aux étiquettes des lignes (à gauche) et des colonnes (en haut)
-const labelSpace = 80;
+const labelLeft = 70;
+const labelTop = 60;
 const matrixSize = 800;
+const initialOrder = "zones";
 
-const svg = d3
+const svgRoot = d3
   .select("#visu-tp4")
-  .append("svg")
+  .append("svg");
+const svg = svgRoot
   .attr("width", width)
   .attr("height", height)
   .append("g")
   .attr("transform", "translate(" + margin.left + "," + margin.top + ")");
 
-const matrixGroup = svg
-  .append("g")
-  .attr("transform", `translate(${labelSpace}, ${labelSpace})`);
+// Translation fixée une fois la taille réelle de la grille connue (voir plus bas)
+const matrixGroup = svg.append("g");
 
 const tooltip = d3.select("#tooltip");
 
@@ -60,6 +62,18 @@ d3.json("data/got_social_graph.json").then((graph) => {
     .align(0)
     .round(true);
 
+  // Ordre initial : zones géographiques (les communautés apparaissent en blocs)
+  echellexy.domain(orders[initialOrder]);
+
+  // Taille réelle de la grille : avec round(true), elle n'occupe pas forcément les 800 px
+  const gridSize = echellexy.step() * (nodes.length - 1) + echellexy.bandwidth();
+
+  // Centrage horizontal de l'ensemble (étiquettes + grille) dans le SVG,
+  // et hauteur ajustée au contenu pour éviter un grand vide sous la matrice
+  const offsetX = Math.max(labelLeft, (width - margin.left - labelLeft - gridSize) / 2 + labelLeft);
+  matrixGroup.attr("transform", `translate(${offsetX}, ${labelTop})`);
+  svgRoot.attr("height", labelTop + gridSize + margin.bottom);
+
   // 4. Dessin de la grille
   const matrixViz = matrixGroup
     .append("g")
@@ -92,8 +106,6 @@ d3.json("data/got_social_graph.json").then((graph) => {
   }
 
   // Surlignage de la ligne et de la colonne survolées
-  // (taille réelle de la grille : avec round(true), elle n'occupe pas forcément les 800 px)
-  const gridSize = echellexy.step() * (nodes.length - 1) + echellexy.bandwidth();
   const highlight = matrixGroup.append("g").attr("pointer-events", "none");
   const hRow = highlight
     .append("rect")
