@@ -1,9 +1,9 @@
 html {
   min-height: 100%;
   background-color: #0b0d12;
-  /* Image de fond sur toute la page, assombrie vers le bas pour garder le texte lisible */
+  /* Image de fond sur toute la page, fortement assombrie : simple ambiance */
   background-image:
-    linear-gradient(to bottom, rgba(8, 10, 14, 0.1) 0%, rgba(8, 10, 14, 0.3) 55%, rgba(8, 10, 14, 0.85) 100%),
+    linear-gradient(to bottom, rgba(8, 10, 14, 0.72) 0%, rgba(8, 10, 14, 0.82) 50%, rgba(8, 10, 14, 0.92) 100%),
     url("img/cover.jpg");
   background-size: cover;
   background-position: center 30%;
@@ -18,12 +18,31 @@ body {
   color: #222;
 }
 .hero {
-  min-height: calc(100vh - 52px);
-  margin-bottom: 20px;
   display: flex;
-  align-items: flex-end;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 18px;
 }
-.hero-content { padding: 24px 12px; color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8); }
+.hero-content {
+  align-self: center;
+  padding: 8px 4px;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+/* Portrait recadré sur le visage et le trône */
+.hero-portrait {
+  flex: 0 0 340px;
+  height: 230px;
+  border-radius: 10px;
+  background: url("img/cover.jpg") 50% 52% / 230% auto no-repeat;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+@media (max-width: 760px) {
+  .hero { flex-direction: column-reverse; }
+  .hero-portrait { flex-basis: auto; width: 100%; height: 200px; }
+}
 
 .panel {
   background: rgba(255, 255, 255, 0.97);
