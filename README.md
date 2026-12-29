@@ -6,6 +6,8 @@
 
 Visualisation D3.js (v7) du réseau relationnel entre les 107 personnages de Game of Thrones.
 
+Projet réalisé par **Jawhar Marzougui** et **Wajdi Hamdoun**.
+
 **🔗 Démo en ligne : [jawhar-marzougui.github.io/tp4-dataviz](https://jawhar-marzougui.github.io/tp4-dataviz/)**
 
 ## Aperçu
